@@ -21,7 +21,7 @@ class Settings:
         self.bullets_allowed = 3
 
         # 外星人设置
-        self.alien_speed = 1.0
+        self.alien_speed = 5.0
         self.fleet_drop_speed = 10
         # fleet_direction为1表示向右移，为-1表示向左移
         self.fleet_direction = 1
@@ -45,6 +45,8 @@ class Settings:
         # 记分设置
         self.alien_points = 50
 
+        
+
     def increase_speed(self):
         """提高速度设置的值和外星人的分数"""
         self.ship_speed *= self.speedup_scale
@@ -52,4 +54,3 @@ class Settings:
         self.alien_speed *= self.speedup_scale 
 
         self.alien_points = int(self.alien_points * self.score_scale)
-        

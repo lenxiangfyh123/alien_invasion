@@ -80,11 +80,13 @@ class AlienInvasion:
             # 重置游戏的统计信息
             self.stats.reset_stats()
             self.sb.prep_score()
+            self.sb.prep_level()
+            self.sb.prep_ships()
             self.game_active = True
 
             # 清空外星人列表和子弹列表
             self.aliens.empty()
-            self.aliens.empty()
+            self.bullets.empty()
 
             # 创建一个新的外星舰队，并将飞船放在屏幕底部中央
             self._create_fleet()
@@ -139,6 +141,10 @@ class AlienInvasion:
             self.bullets.empty()
             self._create_fleet()
             self.settings.increase_speed()
+
+        # 提高等级
+            self.stats.level += 1
+            self.sb.prep_level()
             
 
 
@@ -216,9 +222,9 @@ class AlienInvasion:
     def _ship_hit(self):
         """响应飞船与外星人的碰撞"""
         if self.stats.ships_left > 0:
-            # 将ship_left-1
+            # 将ship_left-1并更新记分牌
             self.stats.ships_left -= 1
-
+            self.sb.prep_ships()
             # 清空外星人列表和子弹列表
             self.bullets.empty()
             self.aliens.empty()
